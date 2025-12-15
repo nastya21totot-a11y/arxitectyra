@@ -1,0 +1,140 @@
+/* Общие стили */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9f5ff;
+  color: #4b0082;
+  line-height: 1.6;
+}
+
+/* Шапка */
+header {
+  background-color: #6a0dad;
+  color: white;
+  padding: 1.2rem;
+  text-align: center;
+  position: relative;
+}
+
+header h1 {
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+header h1:hover {
+  color: #e0d0ff;
+}
+
+/* Вкладки */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tab-button {
+  padding: 0.6rem 1.4rem;
+  background-color: #9b59b6;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.15s;
+}
+
+.tab-button:hover {
+  background-color: #8a2be2;
+  transform: translateY(-2px);
+}
+
+/* Основной контент */
+main {
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 180px);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Приветственный экран */
+.welcome-content {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.welcome-content h2 {
+  color: #6a0dad;
+  margin-bottom: 1.2rem;
+  font-size: 2rem;
+}
+
+/* Сетка контента (лекции / скрины) */
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card, .screenshot {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(106, 13, 173, 0.15);
+  text-align: center;
+}
+
+.card h3 {
+  color: #6a0dad;
+  margin-bottom: 0.75rem;
+}
+
+.screenshot img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Подвал */
+footer {
+  background-color: #6a0dad;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: auto;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+  .tabs {
+    gap: 0.6rem;
+  }
+
+  .tab-button {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  main {
+    padding: 1.5rem 1rem;
+  }
+
+  .welcome-content h2 {
+    font-size: 1.6rem;
+  }
+}

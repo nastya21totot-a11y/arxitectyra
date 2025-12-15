@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Образовательный портал</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 id="home-link">Образовательный портал</h1>
+    <nav class="tabs">
+      <button class="tab-button" onclick="showTab('lectures')">Лекции</button>
+      <button class="tab-button" onclick="showTab('screenshots')">Скрины</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Главная (приветственная) страница -->
+    <section id="welcome" class="tab-content active">
+      <div class="welcome-content">
+        <h2>☃︎ Добро пожаловать! ✨</h2>
+        <p>Изучайте материалы, просматривайте лекции и скриншоты — всё в одном месте.</p>
+        <p>Выберите вкладку выше, чтобы начать.</p>
+      </div>
+    </section>
+
+    <!-- Вкладка: Лекции -->
+    <section id="lectures" class="tab-content">
+      <h2>Лекции</h2>
+      <div class="content-grid">
+        <div class="card">
+          <h3>Введение</h3>
+          <p>1. Введение в ОС Astra Linux
+История развития Astra Linux, начиная с 2008 года.
+Два основных дистрибутива: Common Edition (общего пользования) и Special Edition (сертифицированная версия с усиленной защитой).
+Порядок именования версий и релизов.
+Поддержка различных архитектур (x86-64, ARM, MIPS, Эльбрус).
+Уровни защищённости ОС: Воронеж (усиленный), Смоленск (максимальный).
+Концепция жизненного цикла ОС: разработка, развитие, поддержка, вывод из поддержки.
+Документация и справочные ресурсы, доступные на официальном сайте.
+         <p>2. Установка Astra Linux</p>
+Стадии загрузки ОС: от подачи питания до отображения экрана авторизации.
+Основные этапы загрузки: инициализация оборудования, загрузка GRUB, передача управления ядру, запуск systemd.
+Функционал загрузчика GRUB2: редактирование меню, загрузка ядра, обработка параметров загрузки.
+Применение systemd для инициализации сервисов и управления службами.
+Понятие юнитов systemd и их типы (службы, цели, пути, таймеры).
+Управление службами и авто-запуском приложений.
+Настройка GRUB и autostart через графические инструменты.
+         <p>3. Управление программным обеспечением</p>
+Понятие программного пакета и форматов пакетов (DEB).
+Категории пакетов: основное ПО, вспомогательные, свободные и проприетарные компоненты.
+Репозитории и их классификация: основной (main), расширенный (extended).
+Методология установки и обновления программ через Synaptic и apt.
+Сторонние репозитории и порядок их подключения.
+Средства автоматизации загрузки и установки программ (QApt, deb-пакеты).
+Настройка автозапуска приложений через графический интерфейс.
+          <p>4. Файловые системы</p>
+Логическая структура файловой системы Astra Linux: единое файловое пространство.
+Каталоги верхнего уровня и их назначение (bin, boot, etc, home, usr, var).
+Именование файлов дисковых устройств и логических разделов.
+Работа с разделами и форматирование внешних носителей через GParted.
+Способы создания и удаления разделов в терминале (fdisk, mkfs).
+Монтирование и размонтирование разделов, файл /etc/fstab.
+           <p>5. Работа с файлами</p>
+Структура файловой системы и абсолютные/относительные пути.
+Виды файлов: регулярные, каталоги, ссылки, устройства, сокеты.
+Важные системные каталоги (/, /usr, /var).
+Ограничения на длину имени файла и пути.
+Командная строка для работы с файлами и каталогами (ls, cd, mkdir, cp, mv, rm).
+Поиск файлов и папок через терминал (find).
+Встроенные инструменты сжатия и архивации (Ark, tar, gzip).</p>
+        </div>
+        <div class="card">
+          <h3>Циклы переработки</h3>
+          <p>6. Процессы в Linux
+Понятия процесса, потока, программ и иерархия процессов.
+Планирование и изоляция процессов, взаимодействие между ними.
+Инструменты мониторинга процессов: системный монитор, команды ps, top.
+Управление приоритетами процессов, сигналы завершения и приостановки.
+Регистрация событий и работа с журналами (Journald, Syslog).
+          <p>7. Учётные записи пользователей и групп</p>
+Три типа пользователей: суперпользователь, обычные пользователи, системные пользователи.
+Диапазоны идентификаторов (UID, GID).
+Хранение информации о пользователях и группах в файлах /etc/passwd, /etc/shadow, /etc/group, /etc/gshadow.
+Политики создания и удаления учётных записей.
+Графические инструменты управления пользователями и группами.
+Настройка прав доступа и парольной политики.
+          <p>8. Сетевые интерфейсы и подключение к сетевым ресурсам
+Примеры сетевых интерфейсов и их обозначение.
+Program NetworkManager для настройки и управления сетевыми подключениями.
+Поддержка различных схем именования интерфейсов.
+Подключение к сетевым дискам и принтерам через SAMBA.
+Настройка сетевых интерфейсов через терминал (ifup, ifdown, nmcli).
+Управление IP-адресами и DNS (dhclient, nslookup, dig).
+          <p>9. Комплекс средств защиты информации</p>
+Реализация защиты информации в Astra Linux: замкнутость программной среды, мандатный контроль целостности, мандатное управление доступом.
+Три уровня защищённости: Орёл (несертифицированный), Воронеж (усиленный), Смоленск (максимальный).
+Особенности дискреционного управления доступом и мандатного контроля целостности.
+Средства разграничения доступа и ограничения доступа к программам (режим киоска).
+          <p>10. Основы работы в командной строке</p>
+Отличия виртуальных и псевдотерминалов.
+Структура приглашения командной строки и структура команды.
+Основные команды для работы с файлами, каталогами, процессами.
+Навигация по истории команд, автодополнение и справка (man, help).
+Формы записи параметров и аргументов команд.
+Специфические символы и операторы командной строки (&&, ||, ${}).
+Эти лекции охватывают ключевые аспекты администрирования и базовой настройки ОС Astra Linux, ориентируясь на практические задачи и методы управления системой.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Вкладка: Скрины -->
+    <section id="screenshots" class="tab-content">
+      <h2>Скрины</h2>
+      <div class="content-grid">
+        <div class="screenshot">
+          <img src="proj2/picture/photo_5269595354171117022_y.jpg">
+        </div>
+        <div class="screenshot">
+          <img src="proj2/picture/photo_5269595354171117014_y.jpg" alt="Скриншот 2">
+        </div>
+        <div class="screenshot">
+        <img src="proj2/picture/photo_5269595354171117013_y.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171117010_x.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171117008_y.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171117003_y.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116982_y.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116979_y.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116977_y.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116974_y.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116974_y (1).jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116969_x.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116957_y.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116955_y.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116954_x.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116954_x (1).jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116949_y.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116949_y (2).jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116949_y (1).jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116945_y.jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116945_y (1).jpg">
+      </div>
+      <div class="screenshot">
+      <img src="proj2/picture/photo_5269595354171116943_y.jpg">
+    </div>
+    <div class="screenshot">
+    <img src="proj2/picture/photo_5269595354171116934_y.jpg">
+    </div>
+    <div class="screenshot">
+    <img src="proj2/picture/photo_5269595354171116922_y.jpg">
+    </div>
+    <div class="screenshot">
+    <img src="proj2/picture/photo_5269595354171116920_y.jpg">
+    </div>
+    <div class="screenshot">
+    <img src="proj2/picture/photo_5269595354171116915_y.jpg">
+    </div>
+    <div class="screenshot">
+    <img src="proj2/picture/photo_5269595354171116904_y.jpg">
+    </div>
+    <div class="screenshot">
+    <img src="proj2/picture/photo_5269595354171116889_y.jpg">
+    </div>
+    <div class="screenshot">
+    <img src="proj2/picture/photo_5269595354171116888_y.jpg">
+    </div>
+    <div class="screenshot">
+    <img src="proj2/picture/photo_5269595354171116883_y.jpg">
+    </div>
+    <div class="screenshot">
+    <img src="proj2/picture/photo_5269595354171116876_y.jpg">
+    </div>
+    <div class="screenshot">
+    <img src="proj2/picture/photo_5269595354171116874_y.jpg">
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Образовательный портал. Все права защищены.</p>
+  </footer>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    document.getElementById('home-link').addEventListener('click', function() {
+      showTab('welcome');
+    });
+  </script>
+</body>
+</html>
